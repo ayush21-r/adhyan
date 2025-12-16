@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kartik Roy | Creative Sketchbook</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <style>
+        /* -----------------------------------------------------------
+           1. GLOBAL VARIABLES & RESET
+        ----------------------------------------------------------- */
+        :root {
+            --paper-bg: #fdfcf0;
+            --line-color: #a4b0be;
+            --pencil-black: #2f3542;
+            --pastel-blue: #74b9ff;
+            --pastel-orange: #ffbe76;
+            --pastel-green: #badc58;
+            --pastel-red: #ff7979;
+            --blueprint-blue: #3d3d3d;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--paper-bg);
+            /* Notebook Paper Lines Pattern */
+            background-image: repeating-linear-gradient(var(--paper-bg) 0px, var(--paper-bg) 24px, var(--pastel-blue) 25px);
+            font-family: 'Patrick Hand', cursive;
+            color: var(--pencil-black);
+            overflow-x: hidden; /* Prevents horizontal scroll on mobile */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+            letter-spacing: 1px;
+        }
+
+        /* -----------------------------------------------------------
+           2. ANIMATED LOADER
+        ----------------------------------------------------------- */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: var(--paper-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+            animation: loaderFadeOut 1s ease-in-out 3.5s forwards;
+        }
+
+        .loader-text {
+            font-size: 2rem;
+            position: relative;
+            color: var(--pencil-black);
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid var(--pencil-black);
+            width: 0;
+            animation: typing 2.5s steps(30, end) forwards, blink 0.7s infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { 50% { border-color: transparent } }
+        @keyframes loaderFadeOut {
+            to { opacity: 0; visibility: hidden; pointer-events: none; }
+        }
+
+        /* -----------------------------------------------------------
+           3. HERO SECTION (Updated with Photo)
+        ----------------------------------------------------------- */
+        .hero {
+            min-height: 90vh; /* Takes up full screen height on mobile */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .profile-photo {
+            width: 200px;
+            height: 200px;
+            object-fit: cover;
+            object-position: center 20%;
+            border-radius: 45% 55% 40% 60% / 55% 45% 60% 40%;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 15px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 3.5s backwards;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.1) rotate(3deg);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+            color: var(--pencil-black);
+            text-shadow: 3px 3px 0px var(--pastel-orange);
+            animation: popIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) 3.8s backwards;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            background: var(--pastel-green);
+            padding: 8px 20px;
+            border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+            border: 2px solid var(--pencil-black);
+            transform: rotate(-2deg);
+            animation: slideUp 1s ease 4s backwards;
+            max-width: 90%; /* Prevents text overflow on small phones */
+        }
+
+        /* Floating Doodles */
+        .doodle {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 3s ease-in-out infinite;
+            opacity: 0.7;
+            z-index: -1;
+        }
+        .d1 { top: 20%; left: 10%; animation-delay: 0s; }
+        .d2 { top: 15%; right: 15%; animation-delay: 1s; font-size: 3rem; color: var(--pastel-red); }
+        .d3 { bottom: 20%; left: 15%; animation-delay: 2s; font-size: 2.5rem; }
+        .d4 { bottom: 10%; right: 10%; animation-delay: 0.5s; color: var(--pastel-blue); }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+        @keyframes popIn { from { opacity: 0; transform: scale(0.5); } to { opacity: 1; transform: scale(1); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px) rotate(-2deg); } to { opacity: 1; transform: translateY(0) rotate(-2deg); } }
+
+        /* -----------------------------------------------------------
+           4. SECTIONS & CONTAINERS
+        ----------------------------------------------------------- */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px; /* Reduced padding for mobile */
+            width: 100%;
+        }
+
+        section { margin-bottom: 60px; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+            width: max-content; /* Ensures underline fits text */
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: var(--pastel-orange);
+            bottom: 5px;
+            left: 0;
+            z-index: -1;
+            border-radius: 10px;
+            opacity: 0.6;
+            transform: skew(-10deg) rotate(-2deg);
+        }
+
+        /* -----------------------------------------------------------
+           5. ABOUT CARD
+        ----------------------------------------------------------- */
+        .about-card {
+            background: #fff;
+            padding: 30px;
+            border: 3px solid var(--pencil-black);
+            border-radius: 15px;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.1);
+            position: relative;
+            transform: rotate(1deg);
+            transition: transform 0.3s;
+            margin-top: 20px;
+        }
+
+        .tape {
+            background-color: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+            width: 120px;
+            height: 35px;
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%) rotate(-2deg);
+            border-left: 2px dashed rgba(0,0,0,0.1);
+            border-right: 2px dashed rgba(0,0,0,0.1);
+            opacity: 0.9;
+        }
+
+        .about-text { font-size: 1.3rem; line-height: 1.6; }
+        .highlight { background: linear-gradient(to top, var(--pastel-blue) 40%, transparent 40%); }
+
+        /* -----------------------------------------------------------
+           6. HOBBIES GRID (Responsive)
+        ----------------------------------------------------------- */
+        .hobbies-grid {
+            display: grid;
+            /* Auto-fit will stack cards on mobile and spread them on desktop */
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .hobby-card {
+            background: #fff;
+            border: 3px solid var(--pencil-black);
+            padding: 20px;
+            text-align: center;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-card:hover { transform: translateY(-5px); box-shadow: 5px 5px 0px var(--pastel-green); }
+        .hobby-icon { font-size: 3rem; margin-bottom: 10px; display: block; animation: bounce 2s infinite; }
+        .hobby-title { font-size: 1.5rem; margin-bottom: 10px; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+        /* -----------------------------------------------------------
+           7. RONALDO & DREAM SECTIONS
+        ----------------------------------------------------------- */
+        .ronaldo-section {
+            background: linear-gradient(135deg, #e3f9e5 0%, #fdfcf0 100%);
+            padding: 30px;
+            border-radius: 20px;
+            border: 3px dashed var(--pastel-green);
+            text-align: center;
+        }
+
+        .ronaldo-section h2 { color: #27ae60; font-size: 1.8rem; word-wrap: break-word; }
+        .ronaldo-quote { font-size: 1.3rem; font-style: italic; margin-top: 10px; }
+        
+        .football-anim {
+            font-size: 3.5rem;
+            display: inline-block;
+            margin-top: 20px;
+            animation: roll 3s linear infinite alternate;
+        }
+        @keyframes roll { from { transform: translateX(-50px) rotate(0deg); } to { transform: translateX(50px) rotate(360deg); } }
+
+        .dream-section {
+            background-color: var(--blueprint-blue);
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+            color: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            border: 3px solid #fff;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .dream-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            border-bottom: 3px solid var(--pastel-orange);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 20px;
+        }
+        
+        .dream-desc { font-size: 1.1rem; font-family: 'Courier New', monospace; }
+        .gear-icon { font-size: 3rem; display: inline-block; margin-bottom: 15px; animation: spin 4s linear infinite; }
+        @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+        footer { text-align: center; padding: 40px 20px; font-size: 1.2rem; }
+        .heart { color: var(--pastel-red); display: inline-block; animation: heartbeat 1s infinite; }
+        @keyframes heartbeat { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.3); } }
+
+        /* -----------------------------------------------------------
+           8. MOBILE RESPONSIVE TWEAKS (The Important Part!)
+        ----------------------------------------------------------- */
+        @media (max-width: 600px) {
+            /* Adjust Loader Text Size */
+            .loader-text { font-size: 1.2rem; }
+
+            /* Hero Section Tweaks */
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; padding: 5px 15px; }
+            .profile-photo { width: 150px; height: 150px; }
+            
+            /* Doodles can block text on small screens, so we hide them or move them */
+            .doodle { display: none; } 
+
+            /* Flatten animations/rotations slightly for better reading */
+            .about-card { transform: rotate(0deg); padding: 20px; }
+            
+            /* Adjust Grids for Phone */
+            .hobbies-grid { grid-template-columns: 1fr; } /* Stack cards 1 per row */
+            
+            /* Text Sizing */
+            .section-title { font-size: 2rem; }
+            .about-text { font-size: 1.1rem; }
+            
+            /* Fix overflow animations */
+            .football-anim { animation: none; /* Disable rolling if screen is too tight */ }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loader-wrapper">
+        <div class="loader-text">Opening Kartik's Sketchbook... ✏️</div>
+    </div>
+
+    <header class="hero">
+        <div class="doodle d1">✨</div>
+        <div class="doodle d2">🎨</div>
+        <div class="doodle d3">⚽</div>
+        <div class="doodle d4">🚀</div>
+
+        <img src="Adhyan.jpeg" alt="Adhyan" class="profile-photo">
+
+        <h1>Hi, I'm Kartik Roy 👋</h1>
+        <p>Anime Artist | Football Lover | Future Engineer</p>
+    </header>
+
+    <div class="container">
+        <section class="about">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-card">
+                <div class="tape"></div>
+                <p class="about-text">
+                    Hello! I am <strong>Kartik Roy</strong>, a 10-year-old student studying in <strong>Class 5</strong> at BKVV School.
+                    <br><br>
+                    I love making <span class="highlight">anime sketches</span> and playing football with my friends.
+                    <br><br>
+                    My favorite football player is <strong>Cristiano Ronaldo</strong>.
+                    <br><br>
+                    In the future, I want to become an <strong>Engineer</strong> and build amazing things! 🔧
+                </p>
+            </div>
+        </section>
+
+        <section class="hobbies">
+            <h2 class="section-title">My Hobbies</h2>
+            <div class="hobbies-grid">
+                <div class="hobby-card" style="border-color: var(--pastel-blue);">
+                    <span class="hobby-icon">🎨</span>
+                    <h3 class="hobby-title">Anime Sketching</h3>
+                    <p>Drawing my favorite characters like Goku and Naruto!</p>
+                </div>
+                <div class="hobby-card" style="border-color: var(--pastel-green);">
+                    <span class="hobby-icon">⚽</span>
+                    <h3 class="hobby-title">Football</h3>
+                    <p>Playing striker and practicing skills on the field.</p>
+                </div>
+                <div class="hobby-card" style="border-color: var(--pastel-orange);">
+                    <span class="hobby-icon">🧱</span>
+                    <h3 class="hobby-title">Building</h3>
+                    <p>Learning how things work and creating new models.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="favorite">
+            <h2 class="section-title">My Idol</h2>
+            <div class="ronaldo-section">
+                <h2>CRISTIANO RONALDO (CR7)</h2>
+                <div class="football-anim">⚽</div>
+                <p class="ronaldo-quote">"He inspires me to work hard, stay fit, and never give up on my dreams."</p>
+            </div>
+        </section>
+
+        <section class="dream">
+            <div class="dream-section">
+                <span class="gear-icon">⚙️</span>
+                <h2 class="dream-title">My Dream: Future Engineer</h2>
+                <p class="dream-desc">
+                    I want to use science and math to solve problems. <br>
+                    Building robots, bridges, or fast cars is my goal!
+                </p>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>Made by Ayush Roy</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.6;">Kartik's Brother</p>
+    </footer>
+
+</body>
+</html>
